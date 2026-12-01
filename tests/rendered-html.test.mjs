@@ -291,6 +291,21 @@ test("server-renders the Qwen-UI-Agent technical report", async () => {
   assert.match(weeklyNewspaperIssue28, /datetime="2026-11-16"/);
   assert.match(weeklyNewspaperIssue28, /datetime="2026-11-22"/);
 
+  const weeklyNewspaperIssue29 = await readFile(
+    new URL(
+      "../public/weekly-newspaper/issue-29/index.html",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  assert.match(weeklyNewspaperIssue29, /AI Newspaper · Issue 29/);
+  assert.match(
+    weeklyNewspaperIssue29.replace(/<[^>]+>/g, ""),
+    /本周AI进展总结/,
+  );
+  assert.match(weeklyNewspaperIssue29, /datetime="2026-11-23"/);
+  assert.match(weeklyNewspaperIssue29, /datetime="2026-11-29"/);
+
   const newspaperArchive = await readFile(
     new URL("../public/weekly-newspaper/index.html", import.meta.url),
     "utf8",
@@ -318,7 +333,7 @@ test("server-renders the Qwen-UI-Agent technical report", async () => {
     /<a\s+class="issue-card"[\s\S]*?<\/a>/,
   )?.[0];
   assert.ok(latestArchiveCard);
-  assert.match(latestArchiveCard, /href="\.\/issue-28\/"/);
+  assert.match(latestArchiveCard, /href="\.\/issue-29\/"/);
   assert.match(latestArchiveCard, /class="latest-badge"/);
   assert.match(newspaperArchive, /2026 年 11 月 9 日—11 月 15 日/);
   assert.match(newspaperArchive, /2026 年 11 月 2 日—11 月 8 日/);
