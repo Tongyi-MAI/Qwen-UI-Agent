@@ -132,8 +132,13 @@ const newspaperIssue28Html = await readFile(
   "utf8",
 );
 
-const latestNewspaperHtml = await readFile(
+const newspaperIssue29Html = await readFile(
   path.join(outputDir, "weekly-newspaper", "issue-29", "index.html"),
+  "utf8",
+);
+
+const latestNewspaperHtml = await readFile(
+  path.join(outputDir, "weekly-newspaper", "issue-30", "index.html"),
   "utf8",
 );
 
@@ -147,6 +152,7 @@ for (const archiveText of [
   "Browse AI Newspaper Issues",
   "individual newspaper issues are published in Chinese",
   'data-en="ISSUE"',
+  ">30</span>",
   ">29</span>",
   ">28</span>",
   ">27</span>",
@@ -159,6 +165,8 @@ for (const archiveText of [
   ">20</span>",
   ">19</span>",
   "LATEST",
+  "2026 年 11 月 30 日—12 月 6 日",
+  "./issue-30/",
   "2026 年 11 月 23 日—11 月 29 日",
   "./issue-29/",
   "2026 年 11 月 16 日—11 月 22 日",
@@ -327,13 +335,24 @@ if (
 }
 
 if (
-  !latestNewspaperHtml.includes("AI Newspaper · Issue 29") ||
-  !latestNewspaperHtml.replace(/<[^>]+>/g, "").includes("本周AI进展总结") ||
-  !latestNewspaperHtml.includes('datetime="2026-11-23"') ||
-  !latestNewspaperHtml.includes('datetime="2026-11-29"')
+  !newspaperIssue29Html.includes("AI Newspaper · Issue 29") ||
+  !newspaperIssue29Html.replace(/<[^>]+>/g, "").includes("本周AI进展总结") ||
+  !newspaperIssue29Html.includes('datetime="2026-11-23"') ||
+  !newspaperIssue29Html.includes('datetime="2026-11-29"')
 ) {
   throw new Error(
     "The exported Weekly Newspaper Issue 29 is missing its publication metadata.",
+  );
+}
+
+if (
+  !latestNewspaperHtml.includes("AI Newspaper · Issue 30") ||
+  !latestNewspaperHtml.replace(/<[^>]+>/g, "").includes("本周AI进展总结") ||
+  !latestNewspaperHtml.includes('datetime="2026-11-30"') ||
+  !latestNewspaperHtml.includes('datetime="2026-12-06"')
+) {
+  throw new Error(
+    "The exported Weekly Newspaper Issue 30 is missing its publication metadata.",
   );
 }
 
@@ -341,10 +360,10 @@ const latestArchiveCard = newspaperArchiveHtml.match(
   /<a\s+class="issue-card"[\s\S]*?<\/a>/,
 )?.[0];
 if (
-  !latestArchiveCard?.includes('href="./issue-29/"') ||
+  !latestArchiveCard?.includes('href="./issue-30/"') ||
   !latestArchiveCard.includes('class="latest-badge"')
 ) {
-  throw new Error("Issue 29 must appear first and be marked as latest.");
+  throw new Error("Issue 30 must appear first and be marked as latest.");
 }
 
 console.log(
